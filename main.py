@@ -32,8 +32,24 @@ def validate(line: str) -> None:
             raise ValueError(f"line must contain {required!r}")
 
 
+def validate_bytes_and_shape(line: str) -> None:
+    """Byte-level and shape checks the first version did not have."""
+    encoded = line.encode("utf-8")
+    if len(encoded) > 160:
+        raise ValueError(f"line is {len(encoded)} bytes, must be at most 160")
+    if "—" in line or "–" in line:
+        raise ValueError("line must not contain em or en dashes")
+    if "CPI" not in line.split():
+        raise ValueError("line must name the CPI catalyst as its own word")
+    if line.count(".") != 1 or not line.endswith("."):
+        raise ValueError("line must be exactly one sentence ending in a period")
+    if line.count("$") != 2:
+        raise ValueError("line must name exactly two dollar levels")
+
+
 def main() -> None:
     validate(LINE)
+    validate_bytes_and_shape(LINE)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
         handle.write(LINE + "\n")
     with open(OUTPUT_PATH, "r", encoding="utf-8") as handle:
