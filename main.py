@@ -41,7 +41,7 @@ def validate_bytes_and_shape(line: str) -> None:
         raise ValueError("line must not contain em or en dashes")
     if "CPI" not in line.split():
         raise ValueError("line must name the CPI catalyst as its own word")
-    if line.count(".") != 1 or not line.endswith("."):
+    if ". " in line or not line.endswith("."):
         raise ValueError("line must be exactly one sentence ending in a period")
     if line.count("$") != 2:
         raise ValueError("line must name exactly two dollar levels")
